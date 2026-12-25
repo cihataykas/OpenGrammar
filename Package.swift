@@ -13,7 +13,7 @@ let package = Package(
         // Pure logic: prompts, diffing, language detection, dictionary. No UI, no model.
         .package(path: "Core"),
         .package(url: "https://github.com/ml-explore/mlx-swift-lm", exact: "3.33.0"),
-        .package(url: "https://github.com/huggingface/swift-huggingface", from: "0.9.0"),
+        .package(url: "https://github.com/huggingface/swift-huggingface", from: "1.0.2"),
         .package(url: "https://github.com/huggingface/swift-transformers", from: "1.4.0"),
     ],
     targets: [
