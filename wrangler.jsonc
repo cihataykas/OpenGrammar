@@ -1,0 +1,9 @@
+{
+  // The website: plain files on Cloudflare, put together by scripts/build-site.sh.
+  "name": "opengrammar-web",
+  "compatibility_date": "2026-11-09",
+  "assets": { "directory": "build/site" },
+  "routes": [{ "pattern": "opengrammar.cihataykas.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

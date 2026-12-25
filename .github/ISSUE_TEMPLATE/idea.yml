@@ -1,0 +1,14 @@
+name: Idea
+description: Something the app should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation matters more than the solution.
+    validations: { required: true }
+  - type: textarea
+    id: solution
+    attributes:
+      label: How could the app help?

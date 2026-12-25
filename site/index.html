@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenGrammar: write it wrong, send it right</title>
+<meta name="description" content="Correct, translate and understand text in any Mac app, with a language model that runs on your Mac. Free for everyone.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060813" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="OpenGrammar: write it wrong, send it right">
+<meta property="og:description" content="Correct, translate and understand text in any Mac app, with a language model that runs on your Mac.">
+<meta property="og:image" content="https://opengrammar.cihataykas.com/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@cihataykas">
+<meta name="author" content="Mustafa Cihat Aykaş">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="og" viewBox="130 200 770 650" fill="none" stroke-width="94" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="var(--og, currentColor)">
+      <circle cx="330" cy="388" r="134"/><circle cx="648" cy="388" r="134"/><path d="M786 254V638"/>
+    </g>
+    <path stroke="var(--tail, currentColor)" d="M786 628V688C786 746 766 793 726 793C646.5 793.2 628.8 706.8 549.3 706.8C469.8 706.8 452.2 793.2 372.7 793.2C293.2 793.2 275.5 706.8 196 706.8"/>
+  </symbol>
+  <symbol id="return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5a4 4 0 0 1-4 4H5m4.5-4.5L5 14l4.500 4.500"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V5.500A2.500 2.500 0 0 1 11.500 3H16l4 4v7.500a2.500 2.500 0 0 1-2.500 2.500H17M6.500 7H12l4 4v7.500a2.500 2.500 0 0 1-2.500 2.500h-7A2.500 2.500 0 0 1 4 18.500v-9A2.500 2.500 0 0 1 6.500 7Z"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 2.500v16.800l4.300-4.100 2.700 6.200 3-1.300-2.700-6.100h6z" fill="#000" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="stage hero" id="top">
+  <canvas aria-hidden="true"></canvas>
+  <nav class="nav" data-glass aria-label="Main">
+    <a class="brand" href="#top"><svg class="og colored"><use href="#og"/></svg>OpenGrammar</a>
+    <a href="#panel">What it does</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#get">Download</a>
+    <a href="https://github.com/cihataykas/OpenGrammar">GitHub</a>
+  </nav>
+  <div class="headline">
+    <h1 data-under data-letters>Write it wrong.<br>Send it right.</h1>
+    <p class="raw" data-under data-letters aria-hidden="true"><span data-line="1" data-wave>Rite</span> it <span data-line="1" data-wave>rong</span>.<br>Send it <span data-line="1" data-wave>rihgt</span>.</p>
+    <div class="lens" data-glass data-frost="0" data-thickness="38" aria-hidden="true"></div>
+  </div>
+  <div class="intro">
+    <p>OpenGrammar corrects, translates and explains text in any Mac app. The language model runs on your Mac, so nothing you write leaves it.</p>
+    <p class="actions">
+      <a class="button main" data-glass data-frost="0.4" data-tint="0.02 0.45 1 0.86" href="OpenGrammar.dmg">Download for Mac</a>
+      <a class="button" data-glass href="#panel">See it work</a>
+    </p>
+  </div>
+</header>
+
+<main>
+<section class="stage show" id="panel">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h2>Select. Press <kbd>⇧ shift</kbd> twice. Done.</h2>
+    <p>The left shift key, or any shortcut you like. The panel opens with an answer, next to your text. These answers come from the app itself, and so does their speed. Press any button in the panel.</p>
+  </div>
+  <div class="desk">
+    <div class="paper" data-under aria-hidden="true">
+      <div class="window" data-shadow></div>
+      <div class="title"><i></i><i></i><i></i><span class="name"></span></div>
+      <div class="meta"></div>
+      <div class="text"></div>
+    </div>
+    <div class="panel" role="group" aria-label="The panel of OpenGrammar" data-glass="off" data-follow>
+      <div class="answer">
+        <div class="head"><span class="spinner"></span><span class="heading"></span><button class="chip take">Copy</button><button class="chip put">Replace <b>↩</b></button><svg class="og"><use href="#og"/></svg></div>
+        <p class="asked" hidden></p>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="choices">
+        <span class="drop"></span>
+        <button data-action="correct">Correct</button>
+        <button data-action="translate">Translate</button>
+        <button data-action="explain">Explain</button>
+        <span class="divider"></span>
+        <button data-action="formal">Formal</button>
+        <button data-action="neutral">Natural</button>
+        <button data-action="casual">Casual</button>
+        <button data-action="concise">Shorter</button>
+      </div>
+      <div class="ask">
+        <span class="question"></span>
+        <span class="hints"><b>⇥</b> Tone <b>esc</b> Close</span>
+        <button class="go" aria-label="Replace the text"><svg><use href="#return"/></svg></button>
+      </div>
+    </div>
+    <div class="keys" data-glass="off" data-follow aria-hidden="true"><kbd>⇧<i>shift</i></kbd><kbd>⇧<i>shift</i></kbd></div>
+    <svg class="mouse" aria-hidden="true"><use href="#arrow"/></svg>
+  </div>
+  <ul class="tour" aria-label="Examples">
+    <li><button data-scene="note"><b>Correct</b><span>Your own text comes back with the changes marked.</span></button></li>
+    <li><button data-scene="message"><b>Translate</b><span>Foreign text opens in your language. There are 13 to choose from.</span></button></li>
+    <li><button data-scene="word"><b>Explain</b><span>One word, as it is meant in its sentence.</span></button></li>
+    <li><button data-scene="chat"><b>Change the tone</b><span>⇥ goes from formal to casual.</span></button></li>
+    <li><button data-scene="invite"><b>Ask</b><span>Say what you want done with the text, or just ask something.</span></button></li>
+  </ul>
+</section>
+
+<section class="stage live" id="live">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h2>It sees the slip while you type.</h2>
+    <p>Mistakes get a line under them. Rest the mouse on one, and the correction is one click away. You can turn this off everywhere, or for single apps.</p>
+  </div>
+  <div class="desk" aria-hidden="true">
+    <p class="typed" data-under data-letters></p>
+    <div class="card" data-glass="off" data-follow>
+      <span class="fix"></span>
+      <span class="more"><i>Ignore</i><i class="learn">Add to dictionary</i></span>
+    </div>
+    <div class="badge" data-glass="off" data-follow><svg class="og"><use href="#og"/></svg><b></b></div>
+    <svg class="mouse"><use href="#arrow"/></svg>
+  </div>
+</section>
+
+<section class="stage sign" id="screen">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h2>It reads what you cannot select.</h2>
+    <p>Mark a part of a photo, a video or a locked document. The text in it opens in the panel like any other.</p>
+  </div>
+  <div class="desk" role="img" aria-label="A photo of an Italian sign on a shop door. Part of it is marked, and its translation appears.">
+    <div class="scene" data-under>
+      <img class="photo" data-shadow src="sign.jpg" alt="">
+      <div class="marked"></div>
+    </div>
+    <div class="answer" data-glass="off" data-follow>
+      <div class="head"><span class="heading">English</span><svg class="og"><use href="#og"/></svg></div>
+      <p class="result"></p>
+    </div>
+    <svg class="mouse"><use href="#arrow"/></svg>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <h2>What you write stays on your Mac.</h2>
+  <figure>
+    <svg viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true">
+      <path class="base" d="M0 170H1200"/>
+      <path class="traffic" pathLength="1" d="M0 170H42C58 170 60 18 78 18S98 170 114 170H1200"/>
+    </svg>
+    <figcaption><span>First start: the model comes from Hugging Face, once.</span><span>Every day after that: nothing.</span></figcaption>
+  </figure>
+  <dl>
+    <div><dt>One request</dt><dd>The download of the model is the only network request the app makes. After that it works without a connection.</dd></div>
+    <div><dt>No passwords</dt><dd>Password fields are never read. Password managers and terminals are not checked while you type.</dd></div>
+    <div><dt>No traces</dt><dd>Your text is never written to disk or to a log. When the app pastes for you, it puts your clipboard back.</dd></div>
+  </dl>
+</section>
+
+<section class="stage end" id="free">
+  <canvas aria-hidden="true"></canvas>
+  <h2 class="huge" data-under data-letters>Free for<br>everyone.</h2>
+</section>
+
+<section class="get" id="get">
+  <div>
+    <h2>Download it.<br>Use it.</h2>
+    <p>At home and at work, at no cost. You may share it, but not sell it: the <a href="license.txt">license</a> is Apache 2.0 with the Commons Clause.</p>
+    <ul>
+      <li>A Mac with Apple silicon, best with 16 GB of memory or more</li>
+      <li>macOS 26 or later</li>
+      <li>5.2 GB of disk space for the model</li>
+    </ul>
+    <a class="button main" href="OpenGrammar.dmg">Download for Mac</a>
+    <p class="note">11 MB. Open it and drag OpenGrammar to Applications. The model comes with the first start.</p>
+  </div>
+  <div class="code">
+    <p>Or build it yourself, with Xcode:</p>
+    <pre><code>git clone https://github.com/cihataykas/OpenGrammar
+cd OpenGrammar
+xcodebuild -downloadComponent MetalToolchain
+scripts/build-app.sh
+open build/OpenGrammar.app</code></pre>
+    <button class="copy">Copy</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>Made by <a rel="author" href="https://x.com/cihataykas">Mustafa Cihat Aykaş</a></span>
+  <a rel="me" href="https://x.com/cihataykas">@cihataykas on X</a>
+  <a href="https://github.com/cihataykas/OpenGrammar">GitHub</a>
+  <a href="https://github.com/cihataykas/OpenGrammar/issues/new/choose">Report a mistake</a>
+  <a href="https://github.com/cihataykas/OpenGrammar/blob/main/docs/model-choice.md">Why Gemma 4</a>
+</footer>
+
+<script src="glass.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

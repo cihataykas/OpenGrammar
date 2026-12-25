@@ -1,0 +1,36 @@
+name: Wrong correction
+description: The app changed something that was right, missed a mistake, or translated badly.
+labels: [language quality]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not paste private text. A made-up sentence with the same mistake is just as good.
+  - type: input
+    id: language
+    attributes:
+      label: Language of the text
+    validations: { required: true }
+  - type: dropdown
+    id: action
+    attributes:
+      label: What did you use?
+      options: [Correct, Underlines while typing, Translate, Explain, Formal / Natural / Casual / Shorter, A question of my own]
+    validations: { required: true }
+  - type: textarea
+    id: original
+    attributes:
+      label: The text, exactly as it was
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What the app made of it
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What would be right
+      render: text
+    validations: { required: true }

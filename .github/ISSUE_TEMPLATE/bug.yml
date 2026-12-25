@@ -1,0 +1,42 @@
+name: Bug
+description: Something does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      placeholder: |
+        1. Select a word in …
+        2. Press ⇧⇧
+        3. …
+    validations: { required: true }
+  - type: input
+    id: app
+    attributes:
+      label: In which app?
+      description: For websites, the browser and the address of the site.
+  - type: input
+    id: version
+    attributes:
+      label: OpenGrammar version
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes:
+      label: Mac and macOS version
+      placeholder: M1 Pro, 32 GB, macOS 27.0
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Optional. The log never holds your text. This prints the last ten minutes:
+        `log show --last 10m --info --predicate 'subsystem == "com.cihataykas.opengrammar"' --style compact`
+      render: text

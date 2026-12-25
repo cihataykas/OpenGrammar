@@ -1,0 +1,96 @@
+[
+ {
+  "id": "ask-1",
+  "task": "ask",
+  "input": "We are sunsetting the legacy API at the end of the quarter, so please migrate your integrations before then.",
+  "question": "bunu kibarca reddeden bir cevap yaz"
+ },
+ {
+  "id": "ask-2",
+  "task": "ask",
+  "input": "We are sunsetting the legacy API at the end of the quarter, so please migrate your integrations before then.",
+  "question": "ne zamana kadar vaktim var?"
+ },
+ {
+  "id": "ask-3",
+  "task": "ask",
+  "input": "Yarın saat 3'te toplantı yapalım mı?",
+  "question": "müsait değilim, perşembe öner"
+ },
+ {
+  "id": "ask-4",
+  "task": "ask",
+  "input": "Merhaba, siparişim hâlâ gelmedi. Ne zaman gelir?",
+  "question": "özür dileyen bir cevap yaz, iki gün içinde orada olacak"
+ },
+ {
+  "id": "ask-5",
+  "task": "ask",
+  "input": "Toplantı notlarını hazırladım, ekte bulabilirsin.",
+  "question": "translate to English and add a thank you"
+ },
+ {
+  "id": "ask-6",
+  "task": "ask",
+  "input": "Bu projeyi üç ayda bitirdik ve bütçenin altında kaldık.",
+  "question": "bunu tweet gibi yaz"
+ },
+ {
+  "id": "ask-7",
+  "task": "ask",
+  "input": "Could you send me the invoice by Friday?",
+  "question": "bu cümle kaba mı?"
+ },
+ {
+  "id": "ex-a",
+  "task": "explain",
+  "input": "gözden geçirmek",
+  "context": "Raporu gözden geçirmek istiyorum."
+ },
+ {
+  "id": "ex-b",
+  "task": "explain",
+  "input": "serendipity",
+  "context": "It was pure serendipity that we met at the airport."
+ },
+ {
+  "id": "ex-c",
+  "task": "explain",
+  "input": "münferit",
+  "context": "Bu münferit bir olay."
+ },
+ {
+  "id": "ex-d",
+  "task": "explain",
+  "input": "sunset",
+  "context": "We will sunset the old API in March."
+ },
+ {
+  "id": "ex-e",
+  "task": "explain",
+  "input": "pireyi deve yapmak"
+ },
+ {
+  "id": "ex-f",
+  "task": "explain",
+  "input": "leverage",
+  "context": "We can leverage our existing tools."
+ },
+ {
+  "id": "ex-g",
+  "task": "explain",
+  "input": "tevazu"
+ },
+ {
+  "id": "tx-a",
+  "task": "translate",
+  "to": "tr",
+  "input": "We are sunsetting the legacy API at the end of the quarter, so please migrate your integrations before then."
+ },
+ {
+  "id": "tx-b",
+  "task": "translate",
+  "to": "en",
+  "input": "Kusura bakma, dün çok yoğundum; bugün akşama kadar dönüş yapacağım."
+ }
+]

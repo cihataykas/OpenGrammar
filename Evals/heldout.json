@@ -1,0 +1,373 @@
+[
+ {
+  "id": "h-tr-01",
+  "task": "correct",
+  "input": "Sınavdan sonra oda bizimle geldi.",
+  "accept": [
+   "Sınavdan sonra o da bizimle geldi."
+  ]
+ },
+ {
+  "id": "h-tr-02",
+  "task": "correct",
+  "input": "Bugun hava cok guzel, disari cikalim mi",
+  "accept": [
+   "Bugün hava çok güzel, dışarı çıkalım mı?"
+  ]
+ },
+ {
+  "id": "h-tr-03",
+  "task": "correct",
+  "input": "Toplantı iptal olmuş, kimse bana söylemediki.",
+  "accept": [
+   "Toplantı iptal olmuş, kimse bana söylemedi ki."
+  ]
+ },
+ {
+  "id": "h-tr-04",
+  "task": "correct",
+  "input": "Ayşenin annesi İzmirden dün döndü.",
+  "accept": [
+   "Ayşe'nin annesi İzmir'den dün döndü."
+  ]
+ },
+ {
+  "id": "h-tr-05",
+  "task": "correct",
+  "input": "Pekçok insan bu konuda yanlış bilgi sahibi.",
+  "accept": [
+   "Pek çok insan bu konuda yanlış bilgi sahibi.",
+   "Pek çok insan bu konuda yanlış bilgiye sahip."
+  ]
+ },
+ {
+  "id": "h-tr-06",
+  "task": "correct",
+  "input": "Orjinal belgeyi kargoyla gönderdim, umarım süpriz çıkmaz.",
+  "accept": [
+   "Orijinal belgeyi kargoyla gönderdim, umarım sürpriz çıkmaz."
+  ]
+ },
+ {
+  "id": "h-tr-07",
+  "task": "correct",
+  "input": "Ben bu filmi daha önce izlemişmiydim acaba?",
+  "accept": [
+   "Ben bu filmi daha önce izlemiş miydim acaba?"
+  ]
+ },
+ {
+  "id": "h-tr-08",
+  "task": "correct",
+  "input": "Çocuklar parkta oynuyorlardı ve annesi onları izliyordu.",
+  "accept": [
+   "Çocuklar parkta oynuyorlardı ve anneleri onları izliyordu.",
+   "Çocuklar parkta oynuyordu ve anneleri onları izliyordu.",
+   "Çocuklar parkta oynuyorlardı ve annesi onları izliyordu."
+  ]
+ },
+ {
+  "id": "h-tr-09",
+  "task": "correct",
+  "input": "Siparişinizin durumu ile ilgili size bilgi vericem.",
+  "accept": [
+   "Siparişinizin durumu ile ilgili size bilgi vereceğim.",
+   "Siparişinizin durumuyla ilgili size bilgi vereceğim."
+  ]
+ },
+ {
+  "id": "h-tr-10",
+  "task": "correct",
+  "input": "Bizde kahve kalmamış, sizde var mı?",
+  "accept": [
+   "Bizde kahve kalmamış, sizde var mı?"
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-tr-11",
+  "task": "correct",
+  "input": "Sanki her şey üst üste geliyor bu aralar.",
+  "accept": [
+   "Sanki her şey üst üste geliyor bu aralar."
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-tr-12",
+  "task": "correct",
+  "input": "PR'ı merge ettim ama CI hâlâ kırmızı, bir bakabilir misin?",
+  "accept": [
+   "PR'ı merge ettim ama CI hâlâ kırmızı, bir bakabilir misin?"
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-tr-13",
+  "task": "correct",
+  "input": "Bu proje için hem zaman hemde bütçe lazım.",
+  "accept": [
+   "Bu proje için hem zaman hem de bütçe lazım."
+  ]
+ },
+ {
+  "id": "h-tr-14",
+  "task": "correct",
+  "input": "Trafik yüzünden geç kaldım kusura bakmayın",
+  "accept": [
+   "Trafik yüzünden geç kaldım, kusura bakmayın.",
+   "Trafik yüzünden geç kaldım; kusura bakmayın.",
+   "Trafik yüzünden geç kaldım, kusura bakmayın"
+  ]
+ },
+ {
+  "id": "h-tr-15",
+  "task": "correct",
+  "input": "Acil bir durum olursada beni arayabilirsin.",
+  "accept": [
+   "Acil bir durum olursa da beni arayabilirsin."
+  ]
+ },
+ {
+  "id": "h-tr-16",
+  "task": "correct",
+  "input": "Egzoz sesi yüzünden bütün gece uyuyamadım.",
+  "accept": [
+   "Egzoz sesi yüzünden bütün gece uyuyamadım."
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-tr-17",
+  "task": "correct",
+  "input": "Müdürümüz ünvanını değiştirdi, artık direktörmüş.",
+  "accept": [
+   "Müdürümüz unvanını değiştirdi, artık direktörmüş."
+  ]
+ },
+ {
+  "id": "h-tr-18",
+  "task": "correct",
+  "input": "sence bu tasarim kullanicilar icin yeterince anlasilir mi yoksa sadelestirelim mi",
+  "accept": [
+   "Sence bu tasarım kullanıcılar için yeterince anlaşılır mı yoksa sadeleştirelim mi?",
+   "Sence bu tasarım kullanıcılar için yeterince anlaşılır mı, yoksa sadeleştirelim mi?"
+  ]
+ },
+ {
+  "id": "h-tr-19",
+  "task": "correct",
+  "input": "Antreman programını her hafta güncelliyoruz.",
+  "accept": [
+   "Antrenman programını her hafta güncelliyoruz."
+  ]
+ },
+ {
+  "id": "h-tr-20",
+  "task": "correct",
+  "input": "Bana bir özet çıkar.",
+  "accept": [
+   "Bana bir özet çıkar."
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-en-01",
+  "task": "correct",
+  "input": "The list of items are on the desk.",
+  "accept": [
+   "The list of items is on the desk."
+  ]
+ },
+ {
+  "id": "h-en-02",
+  "task": "correct",
+  "input": "I didn't knew that you was coming.",
+  "accept": [
+   "I didn't know that you were coming.",
+   "I didn't know you were coming."
+  ]
+ },
+ {
+  "id": "h-en-03",
+  "task": "correct",
+  "input": "We discussed about the budget in yesterday's meeting.",
+  "accept": [
+   "We discussed the budget in yesterday's meeting."
+  ]
+ },
+ {
+  "id": "h-en-04",
+  "task": "correct",
+  "input": "This is more easier then I tought.",
+  "accept": [
+   "This is easier than I thought."
+  ]
+ },
+ {
+  "id": "h-en-05",
+  "task": "correct",
+  "input": "Please let me know if your available on friday.",
+  "accept": [
+   "Please let me know if you're available on Friday.",
+   "Please let me know if you are available on Friday."
+  ]
+ },
+ {
+  "id": "h-en-06",
+  "task": "correct",
+  "input": "I am agree with you, but we need more evidences.",
+  "accept": [
+   "I agree with you, but we need more evidence."
+  ]
+ },
+ {
+  "id": "h-en-07",
+  "task": "correct",
+  "input": "Thanks for the quick reply! I'll take a look this afternoon.",
+  "accept": [
+   "Thanks for the quick reply! I'll take a look this afternoon."
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-en-08",
+  "task": "correct",
+  "input": "What is the capital of France?",
+  "accept": [
+   "What is the capital of France?"
+  ],
+  "clean": true
+ },
+ {
+  "id": "h-en-09",
+  "task": "correct",
+  "input": "She is married with a engineer who work at hospital.",
+  "accept": [
+   "She is married to an engineer who works at a hospital.",
+   "She is married to an engineer who works at the hospital."
+  ]
+ },
+ {
+  "id": "h-en-10",
+  "task": "correct",
+  "input": "We need to finish this until Friday.",
+  "accept": [
+   "We need to finish this by Friday."
+  ]
+ },
+ {
+  "id": "h-tx-01",
+  "task": "translate",
+  "to": "en",
+  "input": "Ağzından baklayı çıkar artık, kimseye söylemem."
+ },
+ {
+  "id": "h-tx-02",
+  "task": "translate",
+  "to": "en",
+  "input": "Faturayı ekte bulabilirsiniz. Ödeme vadesi ay sonudur, herhangi bir sorunuz olursa bize yazabilirsiniz."
+ },
+ {
+  "id": "h-tx-03",
+  "task": "translate",
+  "to": "tr",
+  "input": "It's not rocket science, just follow the checklist and you'll be fine."
+ },
+ {
+  "id": "h-tx-04",
+  "task": "translate",
+  "to": "tr",
+  "input": "Please find attached the revised contract. We would appreciate your feedback by Thursday."
+ },
+ {
+  "id": "h-tx-05",
+  "task": "translate",
+  "to": "tr",
+  "input": "The kids were bouncing off the walls all day, I'm completely wiped out."
+ },
+ {
+  "id": "h-tx-06",
+  "task": "translate",
+  "to": "de",
+  "input": "Yarınki görüşmeyi saat üçe alabilir miyiz?"
+ },
+ {
+  "id": "h-rw-01",
+  "task": "formal",
+  "input": "bu fiyat bize çok geldi, biraz indirim yapsanız olur mu"
+ },
+ {
+  "id": "h-rw-02",
+  "task": "casual",
+  "input": "Talebiniz tarafımızca değerlendirilmiş olup en kısa sürede tarafınıza dönüş yapılacaktır."
+ },
+ {
+  "id": "h-rw-03",
+  "task": "neutral",
+  "input": "ya bu iş böyle olmaz, kaç kere söyledim test etmeden yollamayın diye"
+ },
+ {
+  "id": "h-rw-04",
+  "task": "concise",
+  "input": "I just wanted to reach out and check in to see whether you might have had a chance to look at the document that I sent over to you last week."
+ },
+ {
+  "id": "h-ex-01",
+  "task": "explain",
+  "in": "tr",
+  "input": "ephemeral"
+ },
+ {
+  "id": "h-ex-02",
+  "task": "explain",
+  "in": "tr",
+  "input": "meşakkatli"
+ },
+ {
+  "id": "h-ex-03",
+  "task": "explain",
+  "in": "tr",
+  "input": "spring",
+  "context": "The spring in the mattress is broken."
+ },
+ {
+  "id": "h-ex-04",
+  "task": "explain",
+  "in": "en",
+  "input": "gönül"
+ },
+ {
+  "id": "h-ex-05",
+  "task": "explain",
+  "in": "tr",
+  "input": "Müteselsil kefil, borcun tamamından asıl borçlu ile birlikte sorumludur."
+ },
+ {
+  "id": "tr-lang-1",
+  "task": "correct",
+  "input": "Bunu ingilizceye nasil cevirebilirim",
+  "accept": [
+   "Bunu İngilizceye nasıl çevirebilirim?",
+   "Bunu İngilizceye nasıl çevirebilirim"
+  ]
+ },
+ {
+  "id": "tr-lang-2",
+  "task": "correct",
+  "input": "Türkçeye çevrilmiş halini gönderdim.",
+  "accept": [
+   "Türkçeye çevrilmiş halini gönderdim."
+  ],
+  "clean": true
+ },
+ {
+  "id": "tr-lang-3",
+  "task": "correct",
+  "input": "almancayı istanbulda öğrendim",
+  "accept": [
+   "Almancayı İstanbul'da öğrendim.",
+   "Almancayı İstanbul'da öğrendim"
+  ]
+ }
+]

@@ -1,0 +1,112 @@
+/* Panel */
+"Type a text or ask something" = "Bir metin yaz ya da bir şey sor";
+"Read text from the screen" = "Ekrandan metin oku";
+"Correct" = "Düzelt";
+"Translate" = "Çevir";
+"Explain" = "Açıkla";
+"Formal" = "Resmi";
+"Natural" = "Doğal";
+"Casual" = "Samimi";
+"Shorter" = "Kısa";
+"Ask something, or say how to change it" = "Bir şey sor ya da nasıl değişsin, söyle";
+"Ask" = "Sor";
+"Tone" = "Ton";
+"Close" = "Kapat";
+"Copy" = "Kopyala";
+"Replace" = "Değiştir";
+"Start" = "Başla";
+"Checking…" = "Kontrol ediliyor…";
+"No mistakes found" = "Hata yok";
+"%lld corrections" = "%lld düzeltme";
+"The text is too long, so this covers only a part of it." = "Metin çok uzun, bu yüzden sonuç yalnızca bir kısmını kapsıyor.";
+"Meaning" = "Anlamı";
+"Answer" = "Cevap";
+"That did not work" = "Olmadı";
+"Click a correction to undo it" = "Geri almak için düzeltmeye tıkla";
+"Copied" = "Kopyalandı";
+"Copied. Paste it with ⌘V." = "Kopyalandı. ⌘V ile yapıştırabilirsin.";
+"Password fields are never read" = "Şifre alanları hiçbir zaman okunmaz";
+"Open OpenGrammar" = "OpenGrammar'ı aç";
+
+/* Model */
+"Loading the language model…" = "Dil modeli yükleniyor…";
+"Downloading the language model" = "Dil modeli indiriliyor";
+"The language model could not be loaded" = "Dil modeli yüklenemedi";
+"%@ is ready" = "%@ hazır";
+"Runs on this Mac only. Nothing you write leaves it." = "Yalnızca bu Mac'te çalışır. Yazdıkların dışarı çıkmaz.";
+"The language model is not on this Mac yet" = "Dil modeli henüz bu Mac'te değil";
+"%@, %@ once. After that, everything works offline." = "%1$@, tek seferlik %2$@. Sonrasında her şey internetsiz çalışır.";
+"Download" = "İndir";
+"Try again" = "Tekrar dene";
+"Cancel" = "Vazgeç";
+
+/* While typing */
+"Remove" = "Sil";
+"Ignore" = "Yoksay";
+"Add to dictionary" = "Sözlüğe ekle";
+"Replace with %@" = "%@ ile değiştir";
+
+/* Menu */
+"Open Panel" = "Paneli Aç";
+"Read Text from Screen" = "Ekrandan Metin Oku";
+"Underline While Typing" = "Yazarken Altını Çiz";
+"Check in %@" = "%@ İçinde Kontrol Et";
+"Finish Setup…" = "Kurulumu Tamamla…";
+"Settings…" = "Ayarlar…";
+"Quit OpenGrammar" = "OpenGrammar'dan Çık";
+"OpenGrammar Settings" = "OpenGrammar Ayarları";
+"Edit" = "Düzen";
+"Undo" = "Geri Al";
+"Cut" = "Kes";
+"Paste" = "Yapıştır";
+"Select All" = "Tümünü Seç";
+"Window" = "Pencere";
+"Allow screen recording to read text from the screen" = "Ekrandan metin okumak için ekran kaydına izin ver";
+"No text found there" = "Orada metin bulunamadı";
+
+/* Settings */
+"General" = "Genel";
+"While typing" = "Yazarken";
+"Tones" = "Tonlar";
+"Dictionary" = "Sözlük";
+"Language model" = "Dil modeli";
+"Opening the panel" = "Paneli açma";
+"Keyboard" = "Klavye";
+"Show a dot next to text selected with the mouse" = "Mouse ile seçilen metnin yanında nokta göster";
+"Look up a word by holding the mouse button on it" = "Mouse ile basılı tutulan kelimenin anlamını göster";
+"Shows what it means in that sentence, an example and similar words. Selected text works too." = "O cümledeki anlamını, bir örneği ve benzer kelimeleri gösterir. Seçili metinde de çalışır.";
+"Open at login" = "Oturum açınca başlat";
+"Languages" = "Diller";
+"A firm press opens Apple's dictionary" = "Sert basınca Apple'ın sözlüğü açılır";
+"Hold a word with a light press to see its meaning in OpenGrammar. With a firm press, macOS opens its own dictionary. If you don't need that one, set “Look up & data detectors” to Off in the Trackpad settings." = "Bir kelimeye hafifçe basılı tutunca anlamını OpenGrammar gösterir. Trackpad'e sert basınca ise macOS kendi sözlüğünü açar. Ona ihtiyacın yoksa İzleme Dörtgeni ayarlarında “Araştırma ve veri algılayıcıları”nı Kapalı yap.";
+"Open Trackpad Settings…" = "İzleme Dörtgeni Ayarlarını Aç…";
+"Keep Both" = "İkisi de Kalsın";
+"My language" = "Benim dilim";
+"Translate my language to" = "Benim dilimden çevir";
+"Other languages are translated to your language, and explanations are written in it." = "Diğer diller senin diline çevrilir, açıklamalar da senin dilinde yazılır.";
+"Permissions" = "İzinler";
+"Accessibility" = "Erişilebilirlik";
+"To read selected text and put the result back." = "Seçili metni okumak ve sonucu yerine yazmak için.";
+"Screen recording" = "Ekran kaydı";
+"Only to read text from a part of the screen you mark." = "Yalnızca işaretlediğin alandaki metni okumak için.";
+"Allowed" = "İzin verildi";
+"Allow…" = "İzin Ver…";
+"Press a shortcut…" = "Kısayola bas…";
+"Other…" = "Başka…";
+"Left ⇧ ⇧" = "Sol ⇧ ⇧";
+"Underline mistakes while I type" = "Yazarken hataların altını çiz";
+"Rest the mouse on an underlined word to see the correction. Everything is checked on this Mac." = "Düzeltmeyi görmek için mouse'u altı çizili kelimenin üstünde beklet. Her şey bu Mac'te kontrol edilir.";
+"Never check in" = "Şuralarda kontrol etme";
+"The first tone ⇥ offers in each app. When you use another tone somewhere, it is remembered." = "Her uygulamada ⇥ tuşunun önereceği ilk ton. Bir yerde başka bir ton kullanırsan o hatırlanır.";
+"New word" = "Yeni kelime";
+"Name, brand or term" = "İsim, marka veya terim";
+"Add" = "Ekle";
+"No words yet" = "Henüz kelime yok";
+"These words are never corrected or translated." = "Bu kelimeler düzeltilmez ve çevrilmez.";
+"The model file is kept in ~/.cache/huggingface and shared with other local AI tools." = "Model dosyası ~/.cache/huggingface içinde durur ve diğer yerel yapay zekâ araçlarıyla paylaşılır.";
+"Add an app…" = "Uygulama ekle…";
+
+/* Welcome */
+"Welcome to OpenGrammar" = "OpenGrammar'a hoş geldin";
+"Correct, translate and understand text in any app. Everything stays on this Mac." = "Her uygulamada metin düzelt, çevir ve anla. Her şey bu Mac'te kalır.";
+"Select text anywhere, then press" = "Herhangi bir yerde metin seç, sonra şuna bas";

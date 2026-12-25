@@ -1,0 +1,22 @@
+name: PR title
+
+# The title of a pull request becomes the commit on main, and decides the next version.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! grep -qE '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .{1,100}$' <<<"$TITLE"; then
+            echo "::error::Start the title with a type, for example \"fix: keep the selection after a failed paste\"."
+            exit 1
+          fi

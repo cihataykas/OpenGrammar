@@ -1,0 +1,134 @@
+name: Release
+
+# Every merge into main that users will notice becomes a new version: a tag and a GitHub release
+# with the signed and notarized app. Started by hand on another branch, it only builds the disk
+# image, to try the process. See docs/releasing.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+# Named, so that a failure inside a pipe counts.
+defaults:
+  run:
+    shell: bash
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - id: version
+        run: |
+          python3 -m doctest scripts/next-version.py
+          version="$(python3 scripts/next-version.py)"
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "${version:+Version }${version:-Nothing to release}" >>"$GITHUB_STEP_SUMMARY"
+
+  release:
+    name: Release
+    needs: version
+    if: needs.version.outputs.version != '' || github.event_name == 'workflow_dispatch'
+    runs-on: xcode-27
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      IS_RELEASE: ${{ github.ref == 'refs/heads/main' && needs.version.outputs.version != '' }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Test
+        run: swift test --package-path Core && python3 scripts/check-strings.py
+
+      - name: Prepare the certificate
+        env:
+          CERTIFICATE: ${{ secrets.DEVELOPER_ID_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_PASSWORD }}
+          KEY: ${{ secrets.NOTARY_KEY }}
+          KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+        run: |
+          if [ -z "$CERTIFICATE" ] || [ -z "$KEY" ] || [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ]; then
+            if [ "$IS_RELEASE" = true ]; then
+              echo "::error::The signing secrets are missing, see docs/releasing.md"
+              exit 1
+            fi
+            echo "::warning::No signing secrets, so the image is only for a test"
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          PASSWORD="$(uuidgen)"
+          printf %s "$CERTIFICATE" | base64 --decode >"$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 7200 "$KEYCHAIN"
+          security unlock-keychain -p "$PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$KEYCHAIN" -f pkcs12 \
+            -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -k "$PASSWORD" "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
+          rm "$RUNNER_TEMP/certificate.p12"
+          printf %s "$KEY" >"$RUNNER_TEMP/notary.p8"
+          {
+            echo "SIGN_IDENTITY=Developer ID Application"
+            echo "NOTARY_KEY=$RUNNER_TEMP/notary.p8"
+            echo "NOTARY_KEY_ID=$KEY_ID"
+            echo "NOTARY_ISSUER_ID=$ISSUER_ID"
+          } >>"$GITHUB_ENV"
+
+      - name: Get the Metal toolchain
+        run: xcodebuild -downloadComponent MetalToolchain
+
+      - name: Build the app
+        run: scripts/build-app.sh
+
+      - name: Pack and notarize
+        run: scripts/make-dmg.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: OpenGrammar
+          path: |
+            build/OpenGrammar.dmg
+            build/OpenGrammar.dmg.sha256
+
+      - name: Publish the release
+        if: env.IS_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          download="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v$VERSION/OpenGrammar.dmg"
+          cat >"$RUNNER_TEMP/notes.md" <<EOF
+          ### [Download OpenGrammar.dmg]($download)
+
+          Open it and drag OpenGrammar to Applications. Needs a Mac with Apple silicon and macOS 26 or later.
+          EOF
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "OpenGrammar $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes \
+            build/OpenGrammar.dmg build/OpenGrammar.dmg.sha256
+
+      - name: Remove the keys
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/notary.p8" "$RUNNER_TEMP/certificate.p12"
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
