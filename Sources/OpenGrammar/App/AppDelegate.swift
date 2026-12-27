@@ -49,13 +49,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         live.onOpenField = { [weak self] in self?.panel.show($0, action: .correct) }
         panel.model.onCaptureText = { [weak self] in self?.captureText() }
 
-        permissions.onAccessibilityChange = { [weak self] isAllowed in
-            Log.app.info("Accessibility \(isAllowed ? "allowed" : "withdrawn", privacy: .public)")
+        permissions.onControlChange = { [weak self] access in
+            Log.app.info("Control of other apps: \(String(describing: access), privacy: .public)")
+            // What listens to other apps was made with the old permission. Make it anew.
+            self?.dot.stop()
+            self?.lookup.stop()
+            self?.live.stop()
             self?.applyPreferences()
         }
         permissions.startWatching()
         models.loadIfAvailable()
-        Log.app.info("Started, accessibility \(self.permissions.accessibility ? "allowed" : "missing", privacy: .public)")
+        Log.app.info("Started, control of other apps: \(String(describing: self.permissions.control), privacy: .public)")
         followPreferences()
         applyPreferences()
 

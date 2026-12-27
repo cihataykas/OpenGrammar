@@ -19,13 +19,7 @@ struct WelcomeView: View {
             }
             .padding(.horizontal, 20)
             Form {
-                PermissionRow(
-                    title: "Accessibility",
-                    detail: "To read selected text and put the result back.",
-                    isGranted: permissions.accessibility
-                ) {
-                    permissions.requestAccessibility()
-                }
+                ControlRow()
                 ModelRow()
                 LabeledContent("Select text anywhere, then press") {
                     TriggerPicker(trigger: $preferences.trigger)

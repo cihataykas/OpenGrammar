@@ -83,16 +83,10 @@ private struct GeneralPage: View {
             Text("Other languages are translated to your language, and explanations are written in it.")
         }
         Section("Permissions") {
-            PermissionRow(
-                title: "Accessibility", detail: "To read selected text and put the result back.",
-                isGranted: permissions.accessibility
-            ) {
-                permissions.requestAccessibility()
-                permissions.openAccessibilitySettings()
-            }
+            ControlRow(alwaysOpensSettings: true)
             PermissionRow(
                 title: "Screen recording", detail: "Only to read text from a part of the screen you mark.",
-                isGranted: permissions.screenRecording
+                access: permissions.screenRecording ? .allowed : .missing
             ) {
                 permissions.requestScreenRecording()
                 permissions.openScreenRecordingSettings()
@@ -109,10 +103,49 @@ private struct GeneralPage: View {
     }
 }
 
+/// The permission to read and change text in other apps, under the name this macOS gives it.
+struct ControlRow: View {
+    var alwaysOpensSettings = false
+    private var permissions: Permissions { .shared }
+
+    var body: some View {
+        PermissionRow(
+            title: title, detail: "To read selected text and put the result back.", note: note,
+            access: permissions.control
+        ) {
+            if permissions.control == .missing { permissions.requestAccessibility() }
+            if alwaysOpensSettings || permissions.control == .someApps
+                || permissions.controlSetting == .protectionOverride
+            {
+                permissions.openAccessibilitySettings()
+            }
+        }
+    }
+
+    private var title: LocalizedStringKey {
+        switch permissions.controlSetting {
+        case .accessibility: "Accessibility"
+        case .deviceControl: "Device Control and Data Access"
+        case .protectionOverride: "System & App Protection Override"
+        }
+    }
+
+    private var note: Text? {
+        switch permissions.control {
+        case .missing where permissions.controlSetting == .protectionOverride:
+            Text("In System Settings, click +, choose OpenGrammar and then “Override System Protections”. macOS shows a few warnings to confirm.")
+        case .someApps:
+            Text("OpenGrammar only works in the apps you chose. For all apps, choose “Override System Protections” in System Settings.")
+        default: nil
+        }
+    }
+}
+
 struct PermissionRow: View {
     var title: LocalizedStringKey
     var detail: LocalizedStringKey
-    var isGranted: Bool
+    var note: Text?
+    var access: Permissions.Access
     var allow: () -> Void
 
     var body: some View {
@@ -121,12 +154,18 @@ struct PermissionRow: View {
                 Text(title)
                 Text(detail).font(.callout).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+                note?.font(.callout).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
             }
             Spacer()
-            if isGranted {
+            switch access {
+            case .allowed:
                 Label("Allowed", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(.green).labelStyle(.iconOnly).font(.title3)
-            } else {
+            case .someApps:
+                Label("Allowed for some apps", systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange).labelStyle(.iconOnly).font(.title3)
+                Button("Change…", action: allow)
+            case .missing:
                 Button("Allow…", action: allow).buttonStyle(.borderedProminent)
             }
         }

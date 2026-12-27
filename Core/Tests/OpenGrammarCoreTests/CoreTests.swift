@@ -426,3 +426,17 @@ import Testing
         }
     }
 }
+
+@Suite struct ControlSettingTests {
+    @Test(arguments: [
+        (26, 0, 0, ControlSetting.accessibility), (26, 7, 4, .accessibility),
+        (27, 0, 1, .deviceControl), (27, 2, 0, .deviceControl),
+        (27, 3, 0, .protectionOverride), (27, 3, 1, .protectionOverride),
+        (28, 0, 0, .protectionOverride),
+    ])
+    func dependsOnTheVersion(major: Int, minor: Int, patch: Int, expected: ControlSetting) {
+        let version = OperatingSystemVersion(
+            majorVersion: major, minorVersion: minor, patchVersion: patch)
+        #expect(ControlSetting(on: version) == expected)
+    }
+}

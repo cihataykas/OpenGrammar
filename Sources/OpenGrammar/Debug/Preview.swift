@@ -68,6 +68,15 @@ enum Preview {
             await capture("welcome-\(look == .aqua ? "light" : "dark")")
             AppleLookUp.pretended = false
             await capture("welcome-settled-\(look == .aqua ? "light" : "dark")", after: 1500)
+            for access in [Permissions.Access.missing, .someApps, .allowed] {
+                Permissions.shared.pretend(.protectionOverride, access)
+                await capture("welcome-27.3-\(access)-\(look == .aqua ? "light" : "dark")")
+            }
+            let general = delegate.openSettings(page: .general)
+            Permissions.shared.pretend(.protectionOverride, .someApps)
+            await capture("settings-27.3-\(look == .aqua ? "light" : "dark")")
+            general.orderOut(nil)
+            Permissions.shared.stopPretending()
             NSApp.windows.filter { $0 !== backdrop }.forEach { $0.orderOut(nil) }
         }
     }

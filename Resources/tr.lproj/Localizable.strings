@@ -86,10 +86,16 @@
 "Other languages are translated to your language, and explanations are written in it." = "Diğer diller senin diline çevrilir, açıklamalar da senin dilinde yazılır.";
 "Permissions" = "İzinler";
 "Accessibility" = "Erişilebilirlik";
+"Device Control and Data Access" = "Aygıt Denetimi ve Veri Erişimi";
+"System & App Protection Override" = "Sistem ve Uygulama Korumasını Geçersiz Kılma";
+"In System Settings, click +, choose OpenGrammar and then “Override System Protections”. macOS shows a few warnings to confirm." = "Sistem Ayarları'nda + düğmesine bas, OpenGrammar'ı, sonra “Sistem Korumalarını Geçersiz Kıl”ı seç. macOS onaylaman için birkaç uyarı gösterir.";
+"OpenGrammar only works in the apps you chose. For all apps, choose “Override System Protections” in System Settings." = "OpenGrammar yalnızca seçtiğin uygulamalarda çalışır. Hepsinde çalışması için Sistem Ayarları'nda “Sistem Korumalarını Geçersiz Kıl”ı seç.";
 "To read selected text and put the result back." = "Seçili metni okumak ve sonucu yerine yazmak için.";
 "Screen recording" = "Ekran kaydı";
 "Only to read text from a part of the screen you mark." = "Yalnızca işaretlediğin alandaki metni okumak için.";
 "Allowed" = "İzin verildi";
+"Allowed for some apps" = "Bazı uygulamalar için izin verildi";
+"Change…" = "Değiştir…";
 "Allow…" = "İzin Ver…";
 "Press a shortcut…" = "Kısayola bas…";
 "Other…" = "Başka…";

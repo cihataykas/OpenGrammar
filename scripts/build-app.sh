@@ -28,8 +28,9 @@ VERSION="${VERSION:-$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null ||
 if [ -n "$VERSION" ]; then
   plutil -replace CFBundleShortVersionString -string "${VERSION#v}" "$APP/Contents/Info.plist"
 fi
-# Every build gets a higher number than the one before it.
-plutil -replace CFBundleVersion -string "$(git rev-list --count HEAD 2>/dev/null || echo 1)" \
+# Every build gets a higher number than the one before it. Version 0.1.0 had 24, and the
+# history started again after it.
+plutil -replace CFBundleVersion -string "$((100 + $(git rev-list --count HEAD 2>/dev/null || echo 1)))" \
   "$APP/Contents/Info.plist"
 
 # The Icon Composer document becomes the Liquid Glass icon with its dark and clear looks.
