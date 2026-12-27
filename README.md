@@ -33,11 +33,17 @@ Made for Turkish and English first. It also knows German, French, Spanish, Itali
 
 [**Download OpenGrammar**](https://github.com/cihataykas/OpenGrammar/releases/latest/download/OpenGrammar.dmg), open the image and drag the app to Applications. The [releases](https://github.com/cihataykas/OpenGrammar/releases) list what is new.
 
-On the first start the app asks for the **Accessibility** permission, which lets it read the selected text and put the result back, and downloads the model. Reading text from the screen also needs **Screen Recording**.
+On the first start the app downloads the model and needs a permission to read the selected text and put the result back. Its name depends on the version of macOS:
+
+- **macOS 26:** Accessibility. macOS asks for it.
+- **macOS 27.0 to 27.2:** Device Control and Data Access. macOS asks for it.
+- **macOS 27.3 and later:** System & App Protection Override. Click **Allow…** in the app, then **+** in System Settings, choose OpenGrammar and **Override System Protections**, and confirm the warnings. With **Choose Apps**, OpenGrammar only works in the apps you choose.
+
+Reading text from the screen also needs **Screen Recording**.
 
 ## Build
 
-You need Xcode; the app is built and tested with Xcode 27. The Metal toolchain is a separate download:
+You need Xcode 27.3 or later. The Metal toolchain is a separate download:
 
 ```bash
 xcodebuild -downloadComponent MetalToolchain
