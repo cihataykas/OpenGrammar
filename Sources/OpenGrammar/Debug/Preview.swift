@@ -133,6 +133,7 @@ enum Preview {
             ("formal", mistakes, .rewrite(.formal), nil, true),
             ("casual", "Toplantı saatini teyit etmenizi rica ederim.", .rewrite(.casual), nil, true),
             ("translate", english, nil, nil, false),
+            ("translate-formal", "ne yapiyosun, dosyayi yolladin mi", .translate(to: .english, tone: .formal), nil, true),
             ("explain", "serendipity", nil, "It was pure serendipity that we met at the airport.", false),
             ("explain-tr", "gözden geçirmek", nil, "Raporu gözden geçirmek istiyorum.", false),
             ("ask", english, .ask("bunu kibarca reddeden bir cevap yaz", answerIn: .turkish), nil, false),

@@ -30,6 +30,9 @@ final class PanelModel {
     /// What the user typed last, to be seen above its answer.
     private(set) var asked: String?
     var translationTarget = Language.english
+    /// The last plain translation, which every tone starts from.
+    @ObservationIgnored private var translation:
+        (source: String, target: Language, answer: ModelManager.Answer)?
 
     @ObservationIgnored var onClose: (() -> Void)?
     @ObservationIgnored var onCaptureText: (() -> Void)?
@@ -100,6 +103,7 @@ final class PanelModel {
         input = ""
         typed = nil
         asked = nil
+        translation = nil
     }
 
     // MARK: - Running
@@ -141,10 +145,16 @@ final class PanelModel {
         let context = selection?.context
         work = Task {
             do {
-                let final = try await manager.run(
-                    action, on: text, language: language, context: context
-                ) { if !Task.isCancelled { output = $0 } }
+                let final =
+                    if case .translate(let target, let tone?) = action {
+                        try await translate(text, from: language, to: target, in: tone)
+                    } else {
+                        try await manager.run(action, on: text, language: language, context: context) {
+                            if !Task.isCancelled { output = $0 }
+                        }
+                    }
                 try Task.checkCancellation()
+                if case .translate(let target, nil) = action { translation = (text, target, final) }
                 output = final.text
                 isPartial = final.isPartial
                 if action == .correct {
@@ -161,9 +171,33 @@ final class PanelModel {
         }
     }
 
+    /// Translates first and then changes the tone, which keeps more of the meaning than both
+    /// at once. A translation that has been on screen is used again.
+    private func translate(
+        _ text: String, from language: Language?, to target: Language, in tone: Tone
+    ) async throws -> ModelManager.Answer {
+        if translation?.source != text || translation?.target != target {
+            let plain = try await manager.run(.translate(to: target), on: text, language: language) { _ in }
+            try Task.checkCancellation()
+            translation = (text, target, plain)
+        }
+        guard let plain = translation?.answer else { throw CancellationError() }
+        var final = try await manager.run(.rewrite(tone), on: plain.text, language: target) {
+            if !Task.isCancelled { output = $0 }
+        }
+        final.isPartial = final.isPartial || plain.isPartial
+        return final
+    }
+
+    /// What has been chosen for this text so far. A newly typed one starts without anything.
+    private var chosen: WritingAction? { isManual && !input.isBlank ? nil : action }
+
+    func choose(_ tone: Tone) { run(.choosing(tone, after: chosen)) }
+
+    /// From the list of languages.
     func translate(to target: Language) {
         translationTarget = target
-        run(.translate(to: target))
+        run(.translate(to: target, tone: chosen?.tone))
     }
 
     func translate() {
@@ -172,7 +206,7 @@ final class PanelModel {
                 from: TextShape.language(of: source, expected: preferences.expectedLanguages),
                 native: preferences.nativeLanguage, second: preferences.secondLanguage)
         }
-        run(.translate(to: translationTarget))
+        run(.choosingTranslation(to: translationTarget, after: chosen))
     }
 
     func explain() { run(.explain(in: preferences.nativeLanguage)) }
@@ -192,14 +226,12 @@ final class PanelModel {
     /// ⇥ goes through the tones, starting with the one that fits this app.
     func nextTone(backwards: Bool = false) {
         guard source != nil else { return }
-        guard case .rewrite(let current) = action,
-            let index = Tone.allCases.firstIndex(of: current)
-        else {
-            run(.rewrite(suggestedTone))
+        guard let current = chosen?.tone, let index = Tone.allCases.firstIndex(of: current) else {
+            choose(suggestedTone)
             return
         }
         let count = Tone.allCases.count
-        run(.rewrite(Tone.allCases[(index + (backwards ? count - 1 : 1)) % count]))
+        choose(Tone.allCases[(index + (backwards ? count - 1 : 1)) % count])
     }
 
     func toggle(_ change: TextChange) {
@@ -225,7 +257,7 @@ final class PanelModel {
     func replace() {
         guard canReplace, let selection else { return }
         let text = result
-        if case .rewrite(let tone) = action, let place = selection.place {
+        if let tone = action?.tone, let place = selection.place {
             // Next time this app gets the tone the user really uses here.
             preferences.tones.set(tone, for: place)
         }

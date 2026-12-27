@@ -96,6 +96,33 @@ enum SelfTest {
         model.confirm()
         await finish()
         check("a wish is about the text on screen", model.output.lowercased().contains("tomorrow"), model.output)
+
+        func language() -> Language? { TextShape.language(of: model.output, expected: [.turkish, .english]) }
+        model.input = "yarin geliyormusun bana haber ver"
+        model.translate(to: .english)
+        await finish()
+        let plain = model.output
+        check("translates", language() == .english, plain)
+        model.choose(.formal)
+        await finish()
+        let formal = model.output
+        check("a tone stays in the language of the translation", language() == .english && formal != plain, formal)
+        model.nextTone()
+        await finish()
+        check("so does the next tone", language() == .english && model.action?.tone == .neutral, model.output)
+        model.choose(.neutral)
+        await finish()
+        check("a second click takes the tone back", model.output == plain, model.output)
+        model.run(.rewrite(.formal))
+        await finish()
+        check("the first text is still there", language() == .turkish, model.output)
+        model.translate(to: .english)
+        await finish()
+        check("the order makes no difference", model.output == formal, model.output)
+        model.input = "naber kanka"
+        model.choose(.formal)
+        await finish()
+        check("a new text starts without a translation", model.action == .rewrite(.formal), model.output)
     }
 
     /// Which taps open the panel. The events go straight to the monitor, not to the system.
