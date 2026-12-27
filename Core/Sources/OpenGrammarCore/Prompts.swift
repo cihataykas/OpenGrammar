@@ -46,7 +46,7 @@ public enum PromptBuilder {
                 system: rewriteSystem(tone, language: language),
                 user: wrap(text, protectedTerms: protectedTerms),
                 maxTokens: budget)
-        case .translate(let target):
+        case .translate(let target, _):
             return Prompt(
                 system: translationSystem(target),
                 user: wrap(text, protectedTerms: protectedTerms),

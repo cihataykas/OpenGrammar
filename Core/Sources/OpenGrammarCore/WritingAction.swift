@@ -68,7 +68,8 @@ public enum WritingAction: Hashable, Sendable {
     case correct
     /// Rewrite in another tone, same language.
     case rewrite(Tone)
-    case translate(to: Language)
+    /// Into another language. A tone is given to the translation afterwards, in a second step.
+    case translate(to: Language, tone: Tone? = nil)
     /// Explain a word or a passage, answering in the given language.
     case explain(in: Language)
     /// A free question or instruction about the text.
@@ -80,6 +81,31 @@ public enum WritingAction: Hashable, Sendable {
         case .correct, .rewrite, .translate: true
         case .explain, .ask: false
         }
+    }
+
+    /// The tone the result has been asked for in.
+    public var tone: Tone? {
+        switch self {
+        case .rewrite(let tone): tone
+        case .translate(_, let tone): tone
+        case .correct, .explain, .ask: nil
+        }
+    }
+
+    /// What a click on a tone means. A translation stays one, in that tone, and a second click
+    /// on the tone takes it back.
+    public static func choosing(_ tone: Tone, after current: WritingAction?) -> WritingAction {
+        guard case .translate(let target, let old) = current else { return .rewrite(tone) }
+        return .translate(to: target, tone: old == tone ? nil : tone)
+    }
+
+    /// What a click on the translation means. The tone stays, and a second click takes the
+    /// translation back.
+    public static func choosingTranslation(
+        to target: Language, after current: WritingAction?
+    ) -> WritingAction {
+        if case .translate(_, let tone?) = current { return .rewrite(tone) }
+        return .translate(to: target, tone: current?.tone)
     }
 
     /// Whether showing the result as changes against the original makes sense.

@@ -238,6 +238,36 @@ import Testing
     }
 }
 
+@Suite struct ChoiceTests {
+    private let english = WritingAction.translate(to: .english)
+    private let formalEnglish = WritingAction.translate(to: .english, tone: .formal)
+
+    @Test func languageAndToneHoldTogetherInAnyOrder() {
+        #expect(WritingAction.choosing(.formal, after: english) == formalEnglish)
+        #expect(
+            WritingAction.choosingTranslation(to: .english, after: .rewrite(.formal)) == formalEnglish)
+        #expect(
+            WritingAction.choosing(.casual, after: formalEnglish)
+                == .translate(to: .english, tone: .casual))
+    }
+
+    @Test func aSecondClickTakesOneOfThemBack() {
+        #expect(WritingAction.choosing(.formal, after: formalEnglish) == english)
+        #expect(
+            WritingAction.choosingTranslation(to: .english, after: formalEnglish) == .rewrite(.formal))
+    }
+
+    @Test(arguments: [nil, .correct, .explain(in: .turkish), .rewrite(.formal)] as [WritingAction?])
+    func withoutATranslationAToneIsForTheText(current: WritingAction?) {
+        #expect(WritingAction.choosing(.formal, after: current) == .rewrite(.formal))
+    }
+
+    @Test(arguments: [nil, .correct, .explain(in: .turkish)] as [WritingAction?])
+    func withoutAToneATranslationHasNone(current: WritingAction?) {
+        #expect(WritingAction.choosingTranslation(to: .english, after: current) == english)
+    }
+}
+
 @Suite struct ToneAndPromptTests {
     @Test func siteWinsOverBrowserAndChoiceWinsOverDefault() {
         var rules = ToneRules()

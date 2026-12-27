@@ -101,7 +101,9 @@ struct PanelView: View {
             Divider().frame(height: 18)
             ForEach(Tone.allCases) { tone in
                 Spacer(minLength: 0)
-                choice(tone.label, model.action == .rewrite(tone)) { model.run(.rewrite(tone)) }
+                choice(tone.label, model.action?.tone == tone, mark: isTranslating ? "tone" : "choice") {
+                    model.choose(tone)
+                }
             }
         }
         .opacity(model.hasText ? 1 : 0.55)
@@ -109,7 +111,9 @@ struct PanelView: View {
         .disabled(!model.hasText)
     }
 
-    private func choice(_ title: String, _ isSelected: Bool, run: @escaping () -> Void) -> some View {
+    private func choice(
+        _ title: String, _ isSelected: Bool, mark: String = "choice", run: @escaping () -> Void
+    ) -> some View {
         Button(action: run) {
             Text(title)
                 .font(.system(size: 13.5, weight: .medium))
@@ -118,9 +122,10 @@ struct PanelView: View {
                 .padding(.horizontal, 12)
                 .frame(height: 36)
                 .background {
-                    // One capsule that slides from choice to choice, as in a tab bar.
+                    // One capsule that slides from choice to choice, as in a tab bar. The tone
+                    // of a translation has a second one.
                     if isSelected {
-                        Capsule().fill(.fill.secondary).matchedGeometryEffect(id: "drop", in: drop)
+                        Capsule().fill(.fill.secondary).matchedGeometryEffect(id: mark, in: drop)
                     }
                 }
                 .contentShape(.capsule)
@@ -257,7 +262,7 @@ private struct ResultHeader: View {
                 Image(systemName: icon).font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(iconColor)
             }
-            if case .translate(let target) = action {
+            if case .translate(let target, _) = action {
                 Menu {
                     ForEach(Language.allCases) { language in
                         Button(language.displayName()) { model.translate(to: language) }
@@ -324,7 +329,7 @@ private struct ResultHeader: View {
         case .rewrite(let tone): return tone.label
         case .explain: return String(localized: "Meaning")
         case .ask: return String(localized: "Answer")
-        case .translate(let target): return target.displayName()
+        case .translate(let target, _): return target.displayName()
         }
     }
 }

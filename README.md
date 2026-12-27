@@ -15,7 +15,7 @@ Correct, translate and understand text in any Mac app, with a language model tha
 - **One shortcut.** Select text and press the left ⇧ twice (or your own shortcut), or click the dot that appears next to text selected with the mouse. Without a selection, the panel takes the field you are writing in, or lets you type a text or a question.
 - **A dictionary under your mouse.** Hold the mouse button on a word for a moment, or press the trackpad firmly, to see what it means in that sentence, with an example and similar words. Works on selected text too.
 - **It opens with an answer.** Your own text is corrected with the changes marked, foreign text is translated, a single word is explained as it is used in its sentence.
-- **↩ puts the result back in place.** ⇥ goes through the tones: formal, natural, casual, shorter. It starts with the tone that fits the app (formal in Mail, casual in WhatsApp) and remembers what you really use there.
+- **↩ puts the result back in place.** ⇥ goes through the tones: formal, natural, casual, shorter. It starts with the tone that fits the app (formal in Mail, casual in WhatsApp) and remembers what you really use there. A translation takes a tone too, in either order.
 - **Ask anything** about the text: "write a polite no", "is this rude?", "shorter".
 - **Underlines while you type.** Rest the mouse on a marked word to see the correction. This can be turned off everywhere or for single apps.
 - **Reads text from the screen**: mark any part of an image, video or locked document.
